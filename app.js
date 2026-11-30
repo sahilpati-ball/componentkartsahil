@@ -135,6 +135,15 @@ function initRouter() {
   });
 
   // Mobile Bottom nav navigation
+  // Mobile filter panel toggle
+const filterToggle = document.getElementById('btn-filter-toggle');
+const filterPanel = document.querySelector('.filter-panel');
+
+if (filterToggle && filterPanel) {
+  filterToggle.addEventListener('click', () => {
+    filterPanel.classList.toggle('show-filters');
+  });
+}
   document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
     btn.addEventListener('click', () => {
       const view = btn.dataset.view;

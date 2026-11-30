@@ -4143,9 +4143,32 @@ body.info-mode-active *[data-info-name]:hover {
   background: var(--border-glow);
 }
 @media (max-width: 1023px) {
-  .btn-filter-toggle { display: inline-flex; align-items: center; gap: 0.4rem; }
-  .filter-panel { display: none; }
-  .filter-panel.show-filters { display: block; }
+  .btn-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .filter-panel {
+    display: none;
+  }
+
+  .filter-panel.show-filters {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    z-index: 1200;
+    margin: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--surface-elevated);
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+  }
 }
 
 /* ================= DASHBOARD ORDER DETAIL DRAWER ================= */
