@@ -229,15 +229,50 @@
           </button>
         </div>
 
-        <!-- Hero Section -->
-        <div class="hero-section" data-info-name="hero-section" data-info-category="Display & Content" data-info-desc="A dominant promotional banner area highlighted with headlines, banners, and call-to-actions.">
-          <div class="hero-content">
-            <span class="hero-badge">⚡ Festive Deals • Limited Period</span>
-            <h1>The Grand Indian Sale is LIVE!</h1>
-            <p>Get up to 60% off on electronics, clothing, lifestyle essentials & fitness equipment.</p>
-            <button id="hero-cta-btn" class="primary-btn" data-info-name="primary button" data-info-category="Inputs & Forms" data-info-desc="The main action button to proceed with the primary task on the page, unlike a secondary button.">Shop the Sale</button>
-          </div>
+        <!-- Redesigned Hero Section -->
+<section class="hero-section hero-v2" data-info-name="hero-section">
+    <div class="hero-content">
+        <span class="hero-badge">✦ THE FUTURE OF SHOPPING</span>
+
+        <h1>
+            Technology.<br>
+            Lifestyle.<br>
+            <span>Delivered.</span>
+        </h1>
+
+        <p>
+            Discover electronics, fashion and everyday essentials
+            at prices you'll love. Everything you need, in one place.
+        </p>
+
+        <div class="hero-actions">
+            <button class="primary-btn" id="hero-cta-btn">
+                Explore Products →
+            </button>
+            <button class="secondary-btn" id="hero-deals-btn">
+                View Deals
+            </button>
         </div>
+
+        <div class="hero-trust">
+            <span>✓ Curated Products</span>
+            <span>✓ Great Value</span>
+            <span>✓ Easy Shopping</span>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-feature-card">
+            <span>✦ COMPONENTKART EXCLUSIVE</span>
+            <div class="hero-feature-icon">⌘</div>
+            <h3>Upgrade Your Everyday.</h3>
+            <p>Discover something better.</p>
+        </div>
+        <div class="hero-floating-tag">NEW ARRIVALS ↗</div>
+    </div>
+</section>
 
         <!-- Trust & Value Propositions Strip -->
         <div class="trust-value-strip" data-info-name="value proposition strip" data-info-category="Display & Content" data-info-desc="A trust badge strip highlighting free shipping, easy returns, secure payments, and authentic products.">
@@ -1249,6 +1284,47 @@
               </div>
             </div>
 
+<!-- TAB 5: SELLER SETTINGS -->
+<div id="dash-tab-settings" class="dashboard-tab-panel hidden">
+  <div class="categories-header-toolbar">
+    <h3>Seller Settings</h3>
+  </div>
+
+  <div class="metric-card-box">
+    <h3>Store Profile</h3>
+    <label for="seller-store-name">Store Name</label>
+    <input id="seller-store-name" type="text"
+      value="Kartavya Retail" class="text-field">
+
+    <label for="seller-email">Email Address</label>
+    <input id="seller-email" type="email"
+      placeholder="Enter seller email" class="text-field">
+  </div>
+
+  <div class="metric-card-box" style="margin-top:20px">
+    <h3>GST Verification</h3>
+    <p>Your GST verification is currently pending.</p>
+
+    <label for="seller-gst-number">GSTIN</label>
+    <input id="seller-gst-number" type="text"
+      placeholder="Enter GSTIN" class="text-field">
+
+    <button id="btn-submit-gst" class="primary-btn"
+      style="margin-top:16px">
+      Submit for Verification
+    </button>
+    <p id="gst-settings-feedback" aria-live="polite"></p>
+  </div>
+
+  <div class="metric-card-box" style="margin-top:20px">
+    <h3>Store Preferences</h3>
+    <label for="seller-notifications">
+      <input id="seller-notifications" type="checkbox" checked>
+      Enable order notifications
+    </label>
+  </div>
+</div>
+
           </div>
         </main>
       </div>
@@ -1668,3 +1744,4 @@
   <script src="app.js"></script>
 </body>
 </html>
+

@@ -226,16 +226,18 @@ function switchDashTab(tabName) {
     document.getElementById(`dash-tab-${tabName}`).classList.remove('hidden');
 
     const titles = {
-      overview: 'Seller Hub Overview',
-      products: 'Manage Shop Products',
-      orders: 'Customer Order Bookings',
-      categories: 'Store Category Trees'
-    };
+  overview: 'Seller Hub Overview',
+  products: 'Manage Shop Products',
+  orders: 'Customer Order Bookings',
+  categories: 'Store Category Trees',
+  settings: 'Seller Settings'
+};
     document.getElementById('dashboard-tab-title').innerText = titles[tabName] || 'Seller Hub';
     
     if (tabName === 'products') renderDashProducts();
     if (tabName === 'orders') renderDashOrders();
     if (tabName === 'categories') renderDashCategories();
+    if (tabName === 'settings') renderDashSettings();
   });
 }
 
@@ -1754,12 +1756,18 @@ function showNetworkErrorBanner() {
 }
 
 // ================= SHOP: CART DRAWER LOGIC =================
+
 function openCartDrawer() {
   state.cartDrawerOpen = true;
-  document.getElementById('cart-drawer').classList.add('open');
+
+  const drawer = document.getElementById('cart-drawer');
+  drawer.classList.remove('hidden');
+  drawer.classList.add('open');
+
   document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
   renderCartDrawer();
 }
+
 
 function closeCartDrawer() {
   state.cartDrawerOpen = false;
@@ -2328,6 +2336,31 @@ function renderDashCategories() {
       title.nextElementSibling.classList.toggle('hidden');
     };
   });
+}
+function renderDashSettings() {
+  const panel = document.getElementById('dash-tab-settings');
+  if (!panel) return;
+
+  const feedback = document.getElementById('gst-settings-feedback');
+  const gstInput = document.getElementById('seller-gst-number');
+  const submitButton = document.getElementById('btn-submit-gst');
+
+ submitButton.onclick = () => {
+    const gst = gstInput.value.trim().toUpperCase();
+
+    if (!gst) {
+      feedback.textContent = 'Please enter your GSTIN.';
+      return;
+    }
+
+    if (!/^[0-9A-Z]{15}$/.test(gst)) {
+      feedback.textContent = 'Please enter a valid 15-character GSTIN.';
+      return;
+    }
+
+    feedback.textContent =
+      'GSTIN submitted for demo verification. No real verification has occurred.';
+ };
 }
 
 function openProductModal(productId = null) {
