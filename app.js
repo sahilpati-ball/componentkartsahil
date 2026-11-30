@@ -144,6 +144,14 @@ if (filterToggle && filterPanel) {
     filterPanel.classList.toggle('show-filters');
   });
 }
+const closeFilterBtn = document.getElementById('btn-close-filters');
+
+if (closeFilterBtn && filterPanel) {
+  closeFilterBtn.addEventListener('click', () => {
+    filterPanel.classList.remove('show-filters');
+  });
+}
+
   document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
     btn.addEventListener('click', () => {
       const view = btn.dataset.view;

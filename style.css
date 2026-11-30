@@ -1368,6 +1368,7 @@ body.info-mode-active *[data-info-name]:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
+  line-clamp: 2;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
@@ -4759,4 +4760,21 @@ body.info-mode-active *[data-info-name]:hover {
     .card-add-btn {
         width: 100%;
     }
+}
+.filter-close-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+}
+
+@media (max-width: 1023px) {
+  .filter-panel.show-filters .filter-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
